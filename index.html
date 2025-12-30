@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Account Info</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة الإعلانات -->
+    <script src="https://ad.gigapub.tech/script?id=4771"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة اختيار اللغة -->
+        <div class="language-screen" id="languageScreen">
+            <div class="language-icon">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h2 id="languageTitle">اختر اللغة / Choose Language</h2>
+            <p id="languageSubtitle">الرجاء اختيار اللغة التي تفضلها</p>
+            
+            <div class="languages-grid" id="languagesGrid">
+                <!-- اللغات تضاف بواسطة JavaScript -->
+            </div>
+            
+            <button class="continue-btn" id="continueBtn" disabled>
+                <i class="fas fa-arrow-right"></i>
+                <span id="continueText">متابعة / Continue</span>
+            </button>
+        </div>
+
+        <!-- شاشة التحميل -->
+        <div class="loading" id="loadingScreen">
+            <div class="loader"></div>
+            <p id="loadingText">جاري التحميل...</p>
+        </div>
+
+        <!-- شاشة الخطأ -->
+        <div class="error-screen" id="errorScreen">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 id="errorTitle">عذراً!</h2>
+            <p id="errorMessage">يجب فتح هذا التطبيق من داخل تطبيق تلجرام</p>
+            <button class="continue-btn" onclick="openInTelegram()">
+                <i class="fab fa-telegram"></i>
+                <span id="telegramBtnText">افتح في تلجرام</span>
+            </button>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content" id="mainContent">
+            <!-- قسم المعلومات -->
+            <div class="section" id="infoSection">
+                <div class="section-header">
+                    <img src="https://cdn-icons-png.flaticon.com/512/7542/7542110.png" class="section-icon" alt="Info">
+                    <h2 id="infoTitle">معلومات الحساب</h2>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <div class="default-avatar" id="defaultAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img src="" alt="User Photo" class="avatar" id="userAvatar">
+                        </div>
+                        <h2 class="profile-name" id="userFullName">...</h2>
+                        <p class="profile-username" id="userName">@username</p>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-hashtag"></i>
+                                    <span id="labelUserId">معرف المستخدم</span>
+                                </div>
+                                <div class="info-value" id="userId">...</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-at"></i>
+                                    <span id="labelUsername">اسم المستخدم</span>
+                                </div>
+                                <div class="info-value" id="username">...</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-language"></i>
+                                    <span id="labelLanguage">اللغة</span>
+                                </div>
+                                <div class="info-value" id="language">...</div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-robot"></i>
+                                    <span id="labelAccountType">نوع الحساب</span>
+                                </div>
+                                <div class="info-value" id="isBot">...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم التبرع -->
+            <div class="section" id="donationSection">
+                <div class="section-header">
+                    <img src="https://cdn-icons-png.flaticon.com/512/10880/10880476.png" class="section-icon" alt="Donation">
+                    <h2 id="donationTitle">الدعم والتبرع</h2>
+                </div>
+
+                <!-- التبرع المجاني - الإعلانات -->
+                <div class="donation-card free">
+                    <div class="donation-header">
+                        <div class="donation-icon">
+                            <i class="fas fa-ad"></i>
+                        </div>
+                        <h3 id="freeDonationTitle">التبرع المجاني</h3>
+                        <p id="freeDonationDesc">مشاهدة الإعلانات لدعم التطبيق</p>
+                    </div>
+                    <button class="ad-btn" id="showAdBtn">
+                        <i class="fas fa-play-circle"></i>
+                        <span id="watchAdText">مشاهدة إعلان</span>
+                    </button>
+                    <div class="ad-counter">
+                        <i class="fas fa-eye"></i>
+                        <span id="adCount">تمت المشاهدة: <span id="adCountNumber">0</span> مرة</span>
+                    </div>
+                </div>
+
+                <!-- التبرع المدفوع -->
+                <div class="donation-card paid">
+                    <div class="donation-header">
+                        <div class="donation-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3 id="paidDonationTitle">التبرع المدفوع</h3>
+                        <p id="paidDonationDesc">ادعمنا عبر منصات الدفع التالية</p>
+                    </div>
+
+                    <div class="payment-methods">
+                        <!-- Binance -->
+                        <div class="payment-method" data-uid="996788304">
+                            <div class="payment-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/15208/15208359.png" alt="Binance">
+                            </div>
+                            <div class="payment-info">
+                                <h4>Binance</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">UID:</span>
+                                    <span class="detail-value">996788304</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="996788304">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Kucoin -->
+                        <div class="payment-method" data-uid="245824271">
+                            <div class="payment-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/15208/15208040.png" alt="Kucoin">
+                            </div>
+                            <div class="payment-info">
+                                <h4>Kucoin</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">UID:</span>
+                                    <span class="detail-value">245824271</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="245824271">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- OKX -->
+                        <div class="payment-method" data-uid="622900492381035034">
+                            <div class="payment-icon">
+                                <img src="https://raw.githubusercontent.com/akazatrypto-dotcom/Images1/refs/heads/main/%D8%A8%D8%AF%D9%88%D9%86%20%D8%A7%D8%B3%D9%85142_20251229220035.png" alt="OKX">
+                            </div>
+                            <div class="payment-info">
+                                <h4>OKX</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">UID:</span>
+                                    <span class="detail-value">622900492381035034</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="622900492381035034">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Bybit -->
+                        <div class="payment-method" data-uid="300695250">
+                            <div class="payment-icon">
+                                <img src="https://raw.githubusercontent.com/akazatrypto-dotcom/Images1/refs/heads/main/%D8%A8%D8%AF%D9%88%D9%86%20%D8%A7%D8%B3%D9%85142_20251229220343.png" alt="Bybit">
+                            </div>
+                            <div class="payment-info">
+                                <h4>Bybit</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">UID:</span>
+                                    <span class="detail-value">300695250</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="300695250">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Tonkeeper -->
+                        <div class="payment-method" data-uid="UQACIcD5zECGYiQFOP3WPbVkYJLfEG3eozp39lA72e-odRQz">
+                            <div class="payment-icon">
+                                <img src="https://raw.githubusercontent.com/akazatrypto-dotcom/Images1/refs/heads/main/%D8%A8%D8%AF%D9%88%D9%86%20%D8%A7%D8%B3%D9%85142_20251229220535.png" alt="Tonkeeper">
+                            </div>
+                            <div class="payment-info">
+                                <h4>Tonkeeper</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">Address:</span>
+                                    <span class="detail-value wallet-address">UQACIcD5zECGYiQFOP3WPbVkYJLfEG3eozp39lA72e-odRQz</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="UQACIcD5zECGYiQFOP3WPbVkYJLfEG3eozp39lA72e-odRQz">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Paypal -->
+                        <div class="payment-method" data-uid="bouzithamza904@gmail.com">
+                            <div class="payment-icon">
+                                <img src="https://raw.githubusercontent.com/akazatrypto-dotcom/Images1/refs/heads/main/%D8%A8%D8%AF%D9%88%D9%86%20%D8%A7%D8%B3%D9%85142_20251229220922.png" alt="Paypal">
+                            </div>
+                            <div class="payment-info">
+                                <h4>Paypal</h4>
+                                <p class="payment-detail">
+                                    <span class="detail-label">Email:</span>
+                                    <span class="detail-value">bouzithamza904@gmail.com</span>
+                                </p>
+                            </div>
+                            <button class="copy-btn" data-text="bouzithamza904@gmail.com">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="donation-note">
+                        <i class="fas fa-heart"></i>
+                        <p id="donationNote">شكراً لدعمك! كل تبرع يساعد في تطوير التطبيق</p>
+                    </div>
+                </div>
+
+                <!-- زر العودة -->
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span id="backText">العودة لاختيار اللغة</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p id="footerText">جميع المعلومات حقيقية ومباشرة من تلجرام © 2024</p>
+        </div>
+    </div>
+
+    <!-- نافذة التأكيد عند النسخ -->
+    <div class="toast" id="copyToast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">تم النسخ إلى الحافظة!</span>
+        </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="languages.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
